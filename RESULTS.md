@@ -42,3 +42,30 @@ The suite was rerun on the local Intel i5-1235U, CPU-only PyTorch 2.12.1 and tor
 All detected the main person, cat, cup and bus in their respective images. The high-resolution detector also returned a false positive `carrot` on the cat image (score 0.61). These four examples do not establish precision, recall, mAP or general accuracy. Confidence scores are model outputs, not reliable proof. The app was tested in the browser with the bus image; the separately reported suite runs use four threads, while the app's PyTorch process uses its own thread settings, so timings are not directly comparable. Full output with per-image predictions and samples is in ignored `runs/suite_report.json`. Re-run using `python benchmark_suite.py IMAGE1 IMAGE2 --runs 5 --threads 4`.
 
 Recommended next work: evaluate all detectors against an independently labeled holdout with per-class AP, false positives and small-object recall; collect representative images and avoid leakage by splitting related photos by source; measure model size, peak memory and latency under realistic app workloads; then test a lightweight newer model and/or text-prompt detection in an isolated environment. Fine-tuning the detectors requires bounding-box annotations and separate train/validation/test sets; classifier training metrics cannot validate detection.
+
+## Labeled pedestrian baseline: 40 images
+
+The existing pretrained Faster R-CNN MobileNetV3 320 detector is the baseline. All three pretrained COCO detectors were evaluated without additional training on the same fixed, seeded sample of 40 Penn-Fudan images (20 from each location, seed 42), containing 93 person instances in the provided masks. Ground-truth boxes are derived from the instance masks. Predictions are matched greedily by confidence to unmatched ground-truth person boxes at IoU ≥ 0.50; the fixed confidence cutoff is 0.35 for all models. A prediction without a matched annotation is counted as unmatched; some may represent unannotated people or annotation differences. This is one operating point, **not mAP**.
+
+| Model | Matched people | Unmatched predictions | Missed annotations | Precision | Recall | F1 | Median CPU time |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Faster R-CNN 320 (baseline) | 92 | 39 | 1 | 70.2% | 98.9% | 82.1% | 87.7 ms |
+| Faster R-CNN high resolution | 92 | 86 | 1 | 51.7% | 98.9% | 67.9% | 503.1 ms |
+| SSDLite 320 | 91 | 17 | 2 | 84.3% | 97.8% | 90.5% | 65.7 ms |
+
+The CPU timings cover RGB conversion to tensor and model execution, with four threads, after one warmup per model, one pass per image. They exclude decoding, rendering and loading. The high-resolution model took approximately 5.7 times the baseline median on these images. At this fixed threshold SSDLite had the highest measured F1 and lowest median latency on this sample, with one more missed annotation than baseline. This small, pedestrian-only sample does not establish general performance on other images or objects, nor prove which architecture is best at a different threshold. Model pretraining overlap with this dataset has not been established. No detector was trained or fine-tuned in this evaluation.
+
+The complete image identifiers, per-image results and settings are in `reports/pedestrian_baseline.json`. Reproduce using `python evaluate_pedestrians.py --data data/PennFudanPed` with the Penn-Fudan dataset downloaded separately; images and masks are ignored by Git. A separate validation set is needed if thresholds are tuned, followed by a fresh test set for final performance. Dataset source and details: [PyTorch tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html), [download mirror](https://huggingface.co/datasets/jiaxiaolei/Penn-Fudan). Check dataset and image usage rights before redistribution.
+
+## YOLO26n implementation: separate pedestrian subset
+
+The app now supports the optional pretrained YOLO26n model. The integrated implementation was evaluated with the original detectors on 20 additional Penn-Fudan images, 10 per location, selected with seed 22 while excluding the earlier 40-image baseline. There were 61 mask-derived person annotations. This is a separate subset of the same dataset, not an independent dataset. Confidence was 0.35, matching IoU 0.50, four CPU threads, one warmup and one measured pass per image. All models ran without task-specific training.
+
+| Model | Matched | Unmatched predictions | Missed annotations | Precision | Recall | F1 | Median CPU time |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Faster R-CNN 320 | 56 | 39 | 5 | 58.9% | 91.8% | 71.8% | 93.6 ms |
+| Faster R-CNN high resolution | 61 | 64 | 0 | 48.8% | 100% | 65.6% | 574.0 ms |
+| SSDLite 320 | 53 | 12 | 8 | 81.5% | 86.9% | 84.1% | 67.4 ms |
+| YOLO26n | 61 | 22 | 0 | 73.5% | 100% | 84.7% | 108.5 ms |
+
+Unmatched boxes can include people not represented in the masks. Equal confidence thresholds do not guarantee equal operating points. YOLO timing includes its predictor preprocessing, inference and postprocessing; Torchvision timing includes RGB-to-tensor conversion and model processing, but excludes later output filtering. Other processes were active; timings vary. This single small test does not establish production latency, calibration, general multi-class performance or mAP. Pretraining overlap is unknown. An independent dataset and threshold selection using validation data are still needed before selecting a final default. Per-image details: `reports/pedestrian_holdout.json`.

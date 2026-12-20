@@ -1,0 +1,294 @@
+{
+  "model": "YOLO26n",
+  "version": "ultralytics 8.4.250",
+  "tp": 93,
+  "fp": 31,
+  "fn": 0,
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.8571428571428571,
+  "median_latency_ms": 47.023950000038894,
+  "latency_scope": "YOLO predict call: preprocessing, inference and postprocessing; excludes file reading, model loading and rendering",
+  "per_image": [
+    {
+      "image": "FudanPed00015.png",
+      "tp": 1,
+      "fp": 5,
+      "fn": 0,
+      "latency_ms": 51.22
+    },
+    {
+      "image": "FudanPed00004.png",
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 51.21
+    },
+    {
+      "image": "FudanPed00036.png",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 65.85
+    },
+    {
+      "image": "FudanPed00032.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 61.36
+    },
+    {
+      "image": "FudanPed00029.png",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 68.31
+    },
+    {
+      "image": "FudanPed00018.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 80.36
+    },
+    {
+      "image": "FudanPed00014.png",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 64.11
+    },
+    {
+      "image": "FudanPed00012.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 42.26
+    },
+    {
+      "image": "FudanPed00055.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 56.15
+    },
+    {
+      "image": "FudanPed00005.png",
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 50.82
+    },
+    {
+      "image": "FudanPed00073.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 43.53
+    },
+    {
+      "image": "FudanPed00006.png",
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "latency_ms": 70.78
+    },
+    {
+      "image": "FudanPed00068.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 49.81
+    },
+    {
+      "image": "FudanPed00074.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 72.2
+    },
+    {
+      "image": "FudanPed00033.png",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 47.08
+    },
+    {
+      "image": "FudanPed00039.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 49.93
+    },
+    {
+      "image": "FudanPed00002.png",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 45.62
+    },
+    {
+      "image": "FudanPed00072.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 46.97
+    },
+    {
+      "image": "FudanPed00013.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 40.56
+    },
+    {
+      "image": "FudanPed00046.png",
+      "tp": 4,
+      "fp": 5,
+      "fn": 0,
+      "latency_ms": 44.33
+    },
+    {
+      "image": "PennPed00084.png",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 49.21
+    },
+    {
+      "image": "PennPed00090.png",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 63.65
+    },
+    {
+      "image": "PennPed00070.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 40.71
+    },
+    {
+      "image": "PennPed00054.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 46.63
+    },
+    {
+      "image": "PennPed00029.png",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 71.64
+    },
+    {
+      "image": "PennPed00058.png",
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "latency_ms": 42.58
+    },
+    {
+      "image": "PennPed00076.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 48.64
+    },
+    {
+      "image": "PennPed00036.png",
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "latency_ms": 51.39
+    },
+    {
+      "image": "PennPed00001.png",
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "latency_ms": 63.98
+    },
+    {
+      "image": "PennPed00021.png",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 36.73
+    },
+    {
+      "image": "PennPed00055.png",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 42.35
+    },
+    {
+      "image": "PennPed00044.png",
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "latency_ms": 38.2
+    },
+    {
+      "image": "PennPed00020.png",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 45.63
+    },
+    {
+      "image": "PennPed00028.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 41.87
+    },
+    {
+      "image": "PennPed00014.png",
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 39.33
+    },
+    {
+      "image": "PennPed00012.png",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 44.57
+    },
+    {
+      "image": "PennPed00049.png",
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 42.98
+    },
+    {
+      "image": "PennPed00013.png",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 37.52
+    },
+    {
+      "image": "PennPed00046.png",
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "latency_ms": 40.88
+    },
+    {
+      "image": "PennPed00045.png",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "latency_ms": 35.33
+    }
+  ]
+}

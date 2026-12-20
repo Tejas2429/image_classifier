@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 st.set_page_config(page_title='Image explorer',page_icon='🔎',layout='wide')
 st.title('Image classification and object detection')
 st.write('Compare pretrained detectors on the same image. All models run locally.')
+st.caption('YOLO26n is optional and requires an additional dependency; review its license before distribution.')
 model_ids=list(MODELS)
 selected=st.multiselect('Choose detectors',model_ids,default=['fasterrcnn_320'],format_func=lambda k: MODELS[k]['name'])
 threshold=st.slider('Minimum confidence',0.05,0.95,0.35,0.05,help='A lower threshold may find more objects but also increase false detections.')
@@ -21,7 +22,7 @@ if image or use_sample:
     except (UnidentifiedImageError,OSError) as exc:
         st.error(f'Unable to open this image: {exc}'); st.stop()
     if not selected: st.info('Select at least one detector.'); st.stop()
-    if len(selected)>1: st.info('Comparison uses the same image and confidence threshold. Inference time includes preprocessing but excludes model loading and drawing; CPU timings vary.')
+    if len(selected)>1: st.info('Comparison uses the same image and confidence threshold. Inference includes preprocessing and model processing. YOLO also includes its predictor postprocessing; model loading and drawing are excluded. CPU timings vary.')
     columns=st.columns(len(selected))
     for col, model_id in zip(columns,selected):
         with col:

@@ -1,0 +1,2 @@
+# Optional: Ultralytics YOLO26n, see license information in README.
+ultralytics==8.4.250

@@ -3,20 +3,20 @@ import argparse, json, platform, statistics, time
 from pathlib import Path
 import torch
 from PIL import Image, ImageOps
-from detect import MODELS, detect_with_timing
+from detect import MODELS, DEFAULT_MODELS, detect_with_timing
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('images', nargs='+'); parser.add_argument('--runs',type=int,default=5)
-    parser.add_argument('--threads',type=int,default=4); parser.add_argument('--output',default='runs/suite_report.json')
+    parser.add_argument('--threads',type=int,default=4); parser.add_argument('--models',nargs='+',choices=MODELS,default=list(DEFAULT_MODELS)); parser.add_argument('--output',default='runs/suite_report.json')
     args=parser.parse_args()
     if args.runs<1 or args.threads<1: parser.error('runs and threads must be positive')
     torch.set_num_threads(args.threads)
     images=[]
     for filename in args.images:
         with Image.open(filename) as source: images.append((Path(filename).name,ImageOps.exif_transpose(source).convert('RGB')))
-    report={'platform':platform.platform(),'torch':torch.__version__,'threads':args.threads,'warm_runs_per_image':args.runs,'threshold':0.35,'timing':'per-call wall time; RGB-to-tensor and model forward including model postprocessing; excludes image decode, loading, output filtering, display','models':{}}
-    for model_id in MODELS:
+    report={'platform':platform.platform(),'torch':torch.__version__,'threads':args.threads,'warm_runs_per_image':args.runs,'threshold':0.35,'timing':'per-call wall time; YOLO includes predictor preprocessing and postprocessing; Torchvision includes tensor conversion and model processing; excludes image decode, loading and display','models':{}}
+    for model_id in args.models:
         sample=detect_with_timing(images[0][1],model_id=model_id)
         print(f'{model_id}: loaded in {sample["load_seconds"]:.3f}s, warming and testing',flush=True)
         results=[]; all_times=[]

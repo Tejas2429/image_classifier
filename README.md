@@ -79,3 +79,29 @@ python benchmark_detectors.py path/to/image.jpg --runs 3 --output runs/benchmark
 This records first and warmed inference times with four CPU threads by default. It includes image-to-tensor conversion and model processing, excluding image decoding, weight loading, and rendering. A timing test is not an accuracy evaluation. Benchmark multiple representative images under the same conditions; use a separately labeled holdout dataset and detection metrics to compare accuracy. First use downloads weights; cached models consume memory.
 
 For a repeatable multi-image timing check run `python benchmark_suite.py path/to/image1.jpg path/to/image2.jpg --runs 5 --threads 4`. The command saves per-image timings and predictions to `runs/suite_report.json`. This is not a labeled accuracy evaluation. The four-image laptop check and its limitations are documented in RESULTS.md.
+
+## Labeled person-detection baseline
+
+Download the Penn-Fudan dataset separately (see the [PyTorch tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html)) and place `PNGImages/` and `PedMasks/` under `data/PennFudanPed/`. Run `python evaluate_pedestrians.py`. This compares the three pretrained detectors on the same seeded 40-image sample using person precision/recall/F1 at confidence 0.35 and IoU 0.50. It does not train the models or compute mAP. The baseline result, limitations, and link to per-image JSON are in `RESULTS.md`.
+
+## Optional YOLO26n detector
+
+YOLO26n is an optional fourth detector. To use it in the same Python environment as the app, install the optional requirements and launch Streamlit:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-yolo.txt
+python -m streamlit run app.py
+```
+
+Select **YOLO26n (optional)** from Choose detectors. The first use downloads pretrained weights into the ignored `runs/` directory; an internet connection is needed for that download. The detector runs locally on CPU and retains the COCO class list. Without the optional package, other models continue to work and selecting YOLO reports how to install it. [Ultralytics licensing](https://www.ultralytics.com/license) describes the AGPL-3.0 and enterprise license options; review the applicable terms before distribution.
+
+The benchmark tools use the three original detectors by default. Include YOLO explicitly, for example:
+
+```powershell
+python benchmark_detectors.py path/to/image.jpg --models fasterrcnn_320 ssdlite yolo26n
+python benchmark_suite.py path/to/image1.jpg path/to/image2.jpg --models fasterrcnn_320 ssdlite yolo26n
+python evaluate_pedestrians.py --models fasterrcnn_320 ssdlite yolo26n --per-site 10 --seed 22 --exclude-report reports/pedestrian_baseline.json --output runs/pedestrian_holdout.json
+```
+
+YOLO timing includes its predictor preprocessing, inference and postprocessing; Torchvision timing includes tensor conversion and model processing and excludes subsequent output filtering. App timings exclude model loading and rendering; timings are approximate and can vary with CPU load. See `RESULTS.md` and `MODEL_RESEARCH.md` for measurements and limitations.
