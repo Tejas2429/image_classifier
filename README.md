@@ -63,3 +63,19 @@ If the torchvision download is slow, install `datasets>=4,<5` and add `--hugging
 ## People and common objects in the app
 
 The main app uses torchvision's pretrained Faster R-CNN MobileNet detector, trained on COCO categories including person. Its weights download on first use (about 74 MiB) and are cached by PyTorch. It draws boxes and reports detected objects above a 35% confidence threshold; a missing detection does not prove an object is absent. The original ten-class CIFAR-10 classifier remains accessible in the app as an experimental option; it cannot recognize a person and should not be used for images outside its categories. Detection is a separate pretrained model, not a newly trained extension of the CIFAR-10 classifier. See [torchvision model documentation](https://docs.pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection).
+
+## Comparing object detectors
+
+The app supports the original Faster R-CNN 320, high-resolution Faster R-CNN, and SSDLite 320, all with COCO pretrained weights. Choose several detectors for side-by-side results and adjust the confidence threshold. Weights download the first time each model is selected. Published Torchvision COCO val2017 box mAP values are 22.8, 32.8, and 21.3 respectively; these are not measurements on your own images. See [Torchvision model results](https://docs.pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection).
+
+The high-resolution model trades additional computation for higher reported accuracy. SSDLite uses approximately 3.44 million parameters versus 19.39 million for either Faster R-CNN variant, but a smaller model does not guarantee faster inference on a given computer. All three use the COCO label set; they cannot detect arbitrary object types. They are pretrained models, not newly trained here. Confidence scores are not calibrated guarantees.
+
+To benchmark model execution on your computer, use:
+
+```powershell
+python benchmark_detectors.py path/to/image.jpg --runs 3 --output runs/benchmark.json
+```
+
+This records first and warmed inference times with four CPU threads by default. It includes image-to-tensor conversion and model processing, excluding image decoding, weight loading, and rendering. A timing test is not an accuracy evaluation. Benchmark multiple representative images under the same conditions; use a separately labeled holdout dataset and detection metrics to compare accuracy. First use downloads weights; cached models consume memory.
+
+For a repeatable multi-image timing check run `python benchmark_suite.py path/to/image1.jpg path/to/image2.jpg --runs 5 --threads 4`. The command saves per-image timings and predictions to `runs/suite_report.json`. This is not a labeled accuracy evaluation. The four-image laptop check and its limitations are documented in RESULTS.md.
