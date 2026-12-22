@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+ <defs>
+ <linearGradient id="base" x2="1" y2=".45"><stop stop-color="#fff1de"/><stop offset=".47" stop-color="#fffaf6"/><stop offset="1" stop-color="#ffbf85"/></linearGradient>
+ <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity=".32"/></linearGradient>
+ <radialGradient id="sun" cx=".3" cy=".2" r=".8"><stop stop-color="#fff6ca"/><stop offset=".55" stop-color="#ffb15e"/><stop offset="1" stop-color="#fc7937"/></radialGradient>
+ <clipPath id="frame"><rect width="1200" height="300" rx="26"/></clipPath>
+ <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+ </defs><g clip-path="url(#frame)">
+ <rect width="1200" height="300" fill="url(#base)"/>
+ <g filter="url(#soft)" fill="#ffab60"><circle cx="40" cy="320" r="155"/><circle cx="770" cy="-70" r="195"/></g>
+ <circle cx="1092" cy="78" r="127" fill="url(#sun)"/>
+ <circle cx="846" cy="267" r="99" fill="url(#sun)"/>
+ <g fill="url(#glass)" stroke="white" stroke-width="2">
+ <rect x="29" y="25" width="1142" height="250" rx="23"/>
+ <rect x="874" y="51" width="185" height="185" rx="34" transform="rotate(-15 966 143)"/>
+ <rect x="914" y="60" width="185" height="185" rx="34" transform="rotate(12 1006 152)"/>
+ </g><g font-family="Arial, sans-serif"><text x="75" y="88" font-size="19" font-weight="bold" letter-spacing="4" fill="#a3440e">COMPUTER VISION</text>
+ <text x="70" y="177" font-size="76" font-weight="bold" fill="#39231e" letter-spacing="-3">ResNet-18</text>
+ <text x="75" y="229" font-size="26" fill="#68402f">Image classification  /  Feature extraction  /  Detection</text></g>
+ <g transform="translate(993 150)" stroke="#ab420d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0)" d="M-56 -31V-56H-31"/><path transform="rotate(90)" d="M-56 -31V-56H-31"/><path transform="rotate(180)" d="M-56 -31V-56H-31"/><path transform="rotate(270)" d="M-56 -31V-56H-31"/><circle cx="20" cy="-20" r="8" fill="url(#sun)"/><path d="M-40 29L-14 -10L5 16L18 4L40 29Z" fill="url(#sun)"/></g></g></svg>

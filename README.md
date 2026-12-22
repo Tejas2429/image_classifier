@@ -1,18 +1,25 @@
-# Image classification: from dataset to neural network
+![ResNet-18 · Image classification and object detection](docs/project-banner.svg)
 
-A reproducible CIFAR-10 image classification project using a pretrained ResNet-18 convolutional neural network. It downloads the data, creates a stratified validation split, trains a classifier, extracts 512-dimensional learned features, evaluates the best validation checkpoint, and provides a prediction CLI and Streamlit demo.
+**What is in this image, and where is it?** The Streamlit app offers two ways to answer that question. Choose a model based on the output you need.
 
-## Research and project choices
+[Setup](#setup) · [Training](#run) · [CPU results](RESULTS.md) · [Detector comparison](#comparing-object-detectors)
 
-**Problem:** classify an image into airplane, automobile, bird, cat, deer, dog, frog, horse, ship, or truck. CIFAR-10 has 60,000 32Ã—32 color images; its official split is 50,000 training and 10,000 test images. This is a benchmark, not a general-purpose recognition system. [Dataset details](https://www.cs.toronto.edu/~kriz/cifar.html); [TensorFlow dataset card](https://www.tensorflow.org/datasets/catalog/cifar10).
+| Task | Model | Output |
+| --- | --- | --- |
+| Classify a CIFAR-10 image | ResNet-18 with a trained classification head | One of ten labels and a 512-dimensional feature vector |
+| Locate people and common objects | Pretrained Faster R-CNN MobileNet by default | Bounding boxes, labels, and confidence scores |
 
-**Considered:** (1) CNN from scratch: educational but needs substantial training; (2) pretrained ResNet-18: efficient transfer learning and inspectable embeddings; (3) vision transformer: powerful alternative but generally more compute-intensive. This implementation uses option 2; `--finetune` optionally trains the backbone too. With a frozen backbone, the pretrained weights are the feature extractor and the final linear layer learns the ten classes. [PyTorch transfer-learning tutorial](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html).
+## CPU experiment
 
-**Process:** acquire official data â†’ inspect labels and class balance â†’ stratified training/validation split â†’ resize and normalize; apply horizontal flips only during training â†’ pretrained convolutional layers learn spatial representations â†’ average pooling gives 512 features â†’ linear classifier predicts logits â†’ cross-entropy and AdamW train the head â†’ choose the checkpoint with lowest validation loss and early stop â†’ compare train and validation curves â†’ evaluate once on held-out test data â†’ export metrics, confusion matrix, features and inference interface.
+The [recorded four-epoch run](RESULTS.md) used a frozen backbone with 2,000 training images and 500 validation images. These results cover a **500-image test subset** only.
 
-The downloaded data and pretrained weights require internet. The dataset is provided by its creators; review the [original dataset page](https://www.cs.toronto.edu/~kriz/cifar.html) and any applicable rights before redistributing or commercial use. Test images are 32Ã—32 and the model is not suitable for safety-critical decisions. The network resizes them to 64Ã—64 for a practical CPU baseline; resizing adds no image detail.
+| Validation accuracy | Test accuracy | Test macro F1 |
+| ---: | ---: | ---: |
+| 66.4% | 65.8% | 65.14% |
 
-## Setup (Windows PowerShell)
+## Setup
+
+Run these commands in Windows PowerShell.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -21,6 +28,8 @@ python -m pip install -r requirements.txt
 ```
 
 PyTorch installation differs by operating system and GPU; see [official installation instructions](https://pytorch.org/get-started/locally/). CPU is supported; CUDA is selected automatically when available. An isolated environment avoids changing your existing Python installation.
+
+Launch the app with `python -m streamlit run app.py`. The default detector downloads its weights on first use. To train your own classifier, follow the steps below.
 
 ## Run
 
@@ -105,3 +114,11 @@ python evaluate_pedestrians.py --models fasterrcnn_320 ssdlite yolo26n --per-sit
 ```
 
 YOLO timing includes its predictor preprocessing, inference and postprocessing; Torchvision timing includes tensor conversion and model processing and excludes subsequent output filtering. App timings exclude model loading and rendering; timings are approximate and can vary with CPU load. See `RESULTS.md` and `MODEL_RESEARCH.md` for measurements and limitations.
+
+## Research and project choices
+
+**Problem:** classify an image into airplane, automobile, bird, cat, deer, dog, frog, horse, ship, or truck. CIFAR-10 has 60,000 32×32 color images; its official split is 50,000 training and 10,000 test images. This is a benchmark, not a general-purpose recognition system. [Dataset details](https://www.cs.toronto.edu/~kriz/cifar.html); [TensorFlow dataset card](https://www.tensorflow.org/datasets/catalog/cifar10).
+
+**Considered:** (1) CNN from scratch: educational but needs substantial training; (2) pretrained ResNet-18: efficient transfer learning and inspectable embeddings; (3) vision transformer: powerful alternative but generally more compute-intensive. This implementation uses option 2; `--finetune` optionally trains the backbone too. With a frozen backbone, the pretrained weights are the feature extractor and the final linear layer learns the ten classes. [PyTorch transfer-learning tutorial](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html).
+
+The downloaded data and pretrained weights require internet. The dataset is provided by its creators; review the [original dataset page](https://www.cs.toronto.edu/~kriz/cifar.html) and any applicable rights before redistributing or commercial use. Test images are 32×32 and the model is not suitable for safety-critical decisions. The network resizes them to 64×64 for a practical CPU baseline; resizing adds no image detail.
